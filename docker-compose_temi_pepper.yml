@@ -59,6 +59,8 @@ services:
             - "MQTT_BROKER_PASSWORD=${MQTT_BROKER_PASSWORD}"
             - TZ=Europe/Berlin
         # network_mode: host
+        extra_hosts:
+        - "pepper-rest-server:${HOST_IP}"
         restart: on-failure:5
         healthcheck:
             test: ["CMD", "curl --fail http://localhost:${NODE_RED_PORT}"]
@@ -123,6 +125,8 @@ services:
             - "MQTT_BROKER_PASSWORD=${MQTT_BROKER_PASSWORD}"
             - TZ=Europe/Berlin
         # network_mode: host
+        extra_hosts:
+        - "pepper-rest-server:${HOST_IP}"
         restart: on-failure:5
         healthcheck:
             # The healthcheck must also use the correct port variable
@@ -179,6 +183,8 @@ services:
             - "MQTT_BROKER_PASSWORD=${MQTT_BROKER_PASSWORD}"
             - TZ=Europe/Berlin
         # network_mode: host
+        extra_hosts:
+        - "pepper-rest-server:${HOST_IP}"
         restart: on-failure:5
         healthcheck:
             # The healthcheck must also use the correct port variable
